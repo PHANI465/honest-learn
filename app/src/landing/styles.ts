@@ -124,6 +124,8 @@ export const LANDING_CSS = `
 .risk li { display: inline-flex; align-items: center; gap: var(--s-75); }
 .risk svg { width: 16px; height: 16px; color: var(--brand); flex: none; }
 .proof { color: var(--muted); max-width: 680px; }
+a.badge:hover { color: var(--ink); border-color: var(--brand); }
+.proof a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
 
 /* hero visual: an illustration of a quiz question and its hints */
 .shot { max-width: 880px; margin: var(--s-300) auto 0; padding: var(--s-75); background: var(--surface-2); border: 1px solid var(--line); border-radius: 24px; text-align: left; }

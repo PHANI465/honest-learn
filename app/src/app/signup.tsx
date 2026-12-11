@@ -19,6 +19,7 @@ export default function Signup() {
   const [pin2, setPin2] = useState("");
   const [adult, setAdult] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [preview, setPreview] = useState(false);
   const [country, setCountry] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -26,7 +27,7 @@ export default function Signup() {
   const onPhone = isDeviceMode();
 
   const pinOk = /^\d{4,6}$/.test(pin) && pin === pin2;
-  const canSubmit = email.includes("@") && password.length >= 8 && pinOk && adult && consent;
+  const canSubmit = email.includes("@") && password.length >= 8 && pinOk && adult && consent && preview;
 
   async function submit() {
     setBusy(true);
@@ -56,6 +57,10 @@ export default function Signup() {
     <Screen>
       <H1>Create your family account</H1>
       <P muted>You'll add your children as profiles next. Kids never need an email or password.</P>
+      <Banner>
+        Honest Learn is a preview that teachers, child-safety specialists and lawyers have not reviewed yet. You use it at your own risk.
+        Please give children made-up nicknames and don't enter their real details.
+      </Banner>
       {onPhone ? <Banner tone="info">This account is only on this phone. Nothing you type here is sent anywhere.</Banner> : null}
       {error ? <Banner>{error}</Banner> : null}
       <Card>
@@ -84,6 +89,12 @@ export default function Signup() {
       <Card>
         <Toggle label="I am a parent or legal guardian, aged 18 or over" value={adult} onChange={setAdult} />
         <Toggle
+          label="I understand this is an unreviewed preview and I use it at my own risk"
+          value={preview}
+          onChange={setPreview}
+          description="Lessons are AI-assisted drafts, and the legal texts and sign-up steps are still waiting for review. Read about this project for the details."
+        />
+        <Toggle
           label="I agree to the privacy notice and terms"
           value={consent}
           onChange={setConsent}
@@ -94,6 +105,9 @@ export default function Signup() {
           }
         />
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
+          <Text accessibilityRole="link" onPress={() => router.push("/about")} style={linkStyle}>
+            About this project
+          </Text>
           <Text accessibilityRole="link" onPress={() => router.push("/privacy")} style={linkStyle}>
             Read the privacy notice
           </Text>

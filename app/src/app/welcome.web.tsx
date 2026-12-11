@@ -196,7 +196,7 @@ export default function Welcome() {
 
       <main id="main">
         <section className="wrap hero" aria-labelledby="hero-title">
-          <span className="badge caption-1"><Icon name="seal-check" /> Pre launch preview. Lessons are drafts.</span>
+          <a className="badge caption-1" href="/about" onClick={go("/about")}><Icon name="seal-check" /> Preview: lessons are drafts. Read about this project</a>
           <h1 id="hero-title" className="heading-1">
             <span className="ln">Real learning for ages 3 to 18,</span> <span className="ln">without ads or shortcuts</span>
           </h1>
@@ -207,7 +207,11 @@ export default function Welcome() {
             {cta}
             {risk}
           </div>
-          <p className="proof body-6">175 lessons, 501 quiz questions and 68 puzzles across five age groups.</p>
+          <p className="proof body-6">218 lessons, 630 quiz questions and 68 puzzles across five age groups.</p>
+          <p className="proof body-6">
+            This is an unreviewed preview, shared for developers and parents to explore. Use it at your own risk, with made-up names for children.{" "}
+            <a href="/about" onClick={go("/about")}>How it was made and what isn't finished</a>
+          </p>
 
           <figure style={{ margin: 0, width: "100%" }}>
             <div className="shot">
@@ -323,7 +327,7 @@ export default function Welcome() {
             <article className="check">
               <span className="icon-tile"><Icon name="seal-check" /></span>
               <h3 className="title-1">Lessons are drafts, and we say so</h3>
-              <p className="muted body-3">Each of the 175 lessons stays marked as draft until two human reviewers approve it. The list of what still needs an expert is public.</p>
+              <p className="muted body-3">Each of the 218 lessons stays marked as draft until two human reviewers approve it. The list of what still needs an expert is public.</p>
               <a className="body-2" href={`${REPO}/blob/main/docs/NEEDS_APPROVAL.md`} target="_blank" rel="noopener noreferrer">See what needs review <Icon name="arrow-right" /></a>
             </article>
             <article className="check">
@@ -370,6 +374,7 @@ export default function Welcome() {
         <div className="wrap">
           <p className="muted body-6">Honest Learn is a pre launch project. A parent or guardian aged 18 or over creates the account.</p>
           <nav aria-label="Footer" className="body-6">
+            <a href="/about" onClick={go("/about")}>About this project</a>
             <a href="/privacy" onClick={go("/privacy")}>Privacy notice</a>
             <a href="/terms" onClick={go("/terms")}>Terms</a>
             <a href="/licences" onClick={go("/licences")}>Open source licences</a>

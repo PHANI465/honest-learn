@@ -37,6 +37,8 @@ export default function Welcome() {
         <Button title="I already have an account" kind="secondary" onPress={() => router.push("/login")} />
       </View>
       <P muted center size={13}>A parent or guardian (18+) creates the account. Children use profiles inside it.</P>
+      <P muted center size={13}>This is an unreviewed preview. You use it at your own risk.</P>
+      <Button title="About this project" kind="ghost" onPress={() => router.push("/about")} />
       <Button title="Open source licences" kind="ghost" onPress={() => router.push("/licences")} />
       {Platform.OS !== "web" ? (
         <View style={{ gap: 4 }}>

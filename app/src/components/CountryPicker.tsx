@@ -17,7 +17,7 @@ export function CountryPicker({ value, onChange }: { value: string | null; onCha
 
   useEffect(() => {
     api<{ countries: Country[] }>("GET", "/content/countries")
-      .then((r) => setCountries(r.countries))
+      .then((r) => setCountries(Array.isArray(r?.countries) ? r.countries : []))
       .catch(() => {});
   }, []);
 
